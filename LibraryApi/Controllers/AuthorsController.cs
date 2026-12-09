@@ -73,5 +73,30 @@ namespace LibraryApi.Controllers
             };
             return CreatedAtAction(nameof(GetAuthorById), new { id = author.Id }, authorDto);
         }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateAuthor(int id, [FromBody] UpdateAuthorDto updateAuthorDto)
+        {
+            var author = await _context.Authors.FindAsync(id);
+            if (author == null)
+            {
+                return NotFound();
+            }
+            author.Name = updateAuthorDto.Name;
+            author.Country = updateAuthorDto.Country;
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteAuthor(int id)
+        {
+            var author = await _context.Authors.FindAsync(id);
+            if (author == null)
+            {
+                return NotFound();
+            }
+            _context.Authors.Remove(author);
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
     }
 }
