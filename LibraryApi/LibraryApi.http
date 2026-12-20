@@ -1,11 +1,30 @@
 @LibraryApi_HostAddress = http://localhost:5297
 
-GET {{LibraryApi_HostAddress}}/openapi/v1.json
+### Get all authors
+GET {{LibraryApi_HostAddress}}/api/Authors
 Accept: application/json
 
-###
-
-GET {{LibraryApi_HostAddress}}/weatherforecast/
+### Get author by id
+GET {{LibraryApi_HostAddress}}/api/Authors/1
 Accept: application/json
 
-###
+### Create author
+POST {{LibraryApi_HostAddress}}/api/Authors
+Content-Type: application/json
+
+{
+  "name": "Naguib Mahfouz",
+  "country": "Egypt"
+}
+
+### Update author
+PUT {{LibraryApi_HostAddress}}/api/Authors/1
+Content-Type: application/json
+
+{
+  "name": "Naguib Mahfouz",
+  "country": "Egypt"
+}
+
+### Delete author
+DELETE {{LibraryApi_HostAddress}}/api/Authors/1
